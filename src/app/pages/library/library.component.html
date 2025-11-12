@@ -1,0 +1,56 @@
+<div class="library">
+  <h2 class="library__title">Библиотека книг</h2>
+  <div class="library__grid" *ngIf="(books$ | async)?.length; else empty">
+    <nz-card
+      *ngFor="let book of books$ | async; trackBy: trackByBookId"
+      class="library__card"
+      [nzCover]="coverTemplate"
+      [nzActions]="[actionAdd]"
+    >
+      <nz-card-meta
+        [nzTitle]="book.title"
+        [nzDescription]="bookDescription"
+      >
+      </nz-card-meta>
+      <ng-template #coverTemplate>
+        <img [src]="book.coverImage" [alt]="book.title" />
+      </ng-template>
+      <ng-template #bookDescription>
+        <p class="library__author">{{ book.author }}</p>
+        <p class="library__year">Год: {{ book.year }}</p>
+        <div class="library__status">
+          <nz-select
+            [ngModel]="book.readStatus"
+            (ngModelChange)="onStatusChange(book.id, $event)"
+            class="status-select"
+            [class.status-not-read]="book.readStatus === ReadStatus.NotRead"
+            [class.status-reading]="book.readStatus === ReadStatus.Reading"
+            [class.status-completed]="book.readStatus === ReadStatus.Completed"
+          >
+            <nz-option
+              *ngFor="let option of statusOptions"
+              [nzLabel]="option.label"
+              [nzValue]="option.value"
+            ></nz-option>
+          </nz-select>
+        </div>
+      </ng-template>
+      <ng-template #actionAdd>
+        <button
+          nz-button
+          nzType="link"
+          (click)="addBook(book)"
+          [disabled]="isBookInMyList(book)"
+        >
+          {{ isBookInMyList(book) ? 'Добавлено' : 'Добавить в мои книги' }}
+        </button>
+      </ng-template>
+    </nz-card>
+  </div>
+  <ng-template #empty>
+    <nz-empty
+      nzNotFoundContent="Книги не найдены"
+      [nzNotFoundImage]="'simple'"
+    ></nz-empty>
+  </ng-template>
+</div>

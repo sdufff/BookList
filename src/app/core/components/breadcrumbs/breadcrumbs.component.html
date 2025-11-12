@@ -1,0 +1,14 @@
+<nz-breadcrumb class="breadcrumbs">
+  <nz-breadcrumb-item
+    *ngFor="let breadcrumb of breadcrumbs$ | async; let i = index"
+  >
+    <a
+      *ngIf="breadcrumb.url"
+      [routerLink]="breadcrumb.url"
+      (click)="onBreadcrumbClick(i)"
+    >
+      {{ breadcrumb.name }}
+    </a>
+    <span *ngIf="!breadcrumb.url">{{ breadcrumb.name }}</span>
+  </nz-breadcrumb-item>
+</nz-breadcrumb>

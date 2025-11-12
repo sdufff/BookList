@@ -1,0 +1,61 @@
+<div class="my-books">
+  <h2 class="my-books__title">Мои книги</h2>
+  <div
+    class="my-books__grid"
+    *ngIf="(myBooks$ | async)?.length; else empty"
+  >
+    <nz-card
+      *ngFor="let book of myBooks$ | async; trackBy: trackByBookId"
+      class="my-books__card"
+      [nzCover]="coverTemplate"
+      [nzActions]="[actionRemove]"
+    >
+      <nz-card-meta
+        [nzTitle]="book.title"
+        [nzDescription]="bookDescription"
+      >
+      </nz-card-meta>
+      <ng-template #coverTemplate>
+        <img [src]="book.coverImage" [alt]="book.title" />
+      </ng-template>
+      <ng-template #bookDescription>
+        <p class="my-books__author">{{ book.author }}</p>
+        <p class="my-books__year">Год: {{ book.year }}</p>
+        <div class="my-books__status">
+          <nz-select
+            [ngModel]="book.readStatus"
+            (ngModelChange)="onStatusChange(book.id, $event)"
+            class="status-select"
+            [class.status-not-read]="book.readStatus === ReadStatus.NotRead"
+            [class.status-reading]="book.readStatus === ReadStatus.Reading"
+            [class.status-completed]="book.readStatus === ReadStatus.Completed"
+          >
+            <nz-option
+              *ngFor="let option of statusOptions"
+              [nzLabel]="option.label"
+              [nzValue]="option.value"
+            ></nz-option>
+          </nz-select>
+        </div>
+      </ng-template>
+      <ng-template #actionRemove>
+        <button
+          nz-button
+          nzType="link"
+          nzDanger
+          (click)="removeBook(book.id)"
+        >
+          Удалить
+        </button>
+      </ng-template>
+    </nz-card>
+  </div>
+  <ng-template #empty>
+    <nz-empty
+      nzNotFoundContent="У вас пока нет добавленных книг"
+      [nzNotFoundImage]="'simple'"
+    >
+      <p nz-typography>Добавьте книги из библиотеки</p>
+    </nz-empty>
+  </ng-template>
+</div>

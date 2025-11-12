@@ -1,0 +1,60 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.my-books {
+  padding: 24px;
+  height: 100%;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.my-books__title {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  color: #262626;
+}
+
+.my-books__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  padding-bottom: 24px;
+}
+
+.my-books__card {
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.my-books__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.my-books__card img {
+  height: 350px;
+  object-fit: cover;
+}
+
+.my-books__author {
+  margin: 8px 0 4px;
+  color: #595959;
+}
+
+.my-books__year {
+  margin: 4px 0;
+  color: #8c8c8c;
+  font-size: 14px;
+}
+
+.my-books__status {
+  margin-top: 12px;
+}
+
+.status-select {
+  width: 100%;
+}
+
+

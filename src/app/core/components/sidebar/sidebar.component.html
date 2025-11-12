@@ -1,0 +1,27 @@
+<div class="sidebar-container">
+  <ul
+    nz-menu
+    nzMode="inline"
+    nzTheme="light"
+    [nzInlineIndent]="12"
+    [nzInlineCollapsed]="isCollapsed"
+  >
+    <li nz-menu-item nzMatchRouter>
+      <a [routerLink]="[libraryRoute]">
+        <span nz-icon nzType="read" nz-tooltip [nzTooltipTitle]="isCollapsed ? 'Библиотека' : ''"></span>
+        <span *ngIf="!isCollapsed">Библиотека</span>
+      </a>
+    </li>
+    <li nz-menu-item nzMatchRouter>
+      <a [routerLink]="[myBooks]">
+        <span nz-icon nzType="book" nz-tooltip [nzTooltipTitle]="isCollapsed ? 'Мои книги' : ''"></span>
+        <span *ngIf="!isCollapsed">Мои книги</span>
+      </a>
+    </li>
+  </ul>
+  <div class="sidebar-bottom">
+    <a class="collapse-trigger" (click)="toggleCollapsed()">
+      <i nz-icon nzType="menu"></i>
+    </a>
+  </div>
+</div>

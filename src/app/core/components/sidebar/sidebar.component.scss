@@ -1,0 +1,46 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.sidebar-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #fff;
+}
+
+ul[nz-menu] {
+  flex: 1;
+  border-right: none;
+  height: auto;
+}
+
+.ant-menu-inline {
+  width: 200px;
+  transition: width 0.3s;
+}
+
+.ant-menu-inline-collapsed {
+  width: 80px;
+}
+
+.sidebar-bottom {
+  border-top: 1px solid #f0f0f0;
+  background-color: #fff;
+}
+
+.collapse-trigger {
+  display: block;
+  text-align: center;
+  padding: 15px;
+  cursor: pointer;
+  color: #000;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.collapse-trigger:hover {
+  color: #1890ff;
+  background-color: #f0f0f0;
+}
